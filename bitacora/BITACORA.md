@@ -17,6 +17,9 @@ Actividades realizadas con el asistente de IA (Claude) el 5 y 6 de diciembre de 
 | 6 dic. 2026 | Interfaz gráfica, ejecutable de Windows y su prueba (apertura de una foto, análisis, modo polígono). Se detectó y corrigió que el ejecutable no incluía matplotlib y que la ventana no cabía en pantallas de 1080 px. | `app/interfaz.py`, `ejecutable/LuzUrbana.exe` |
 | 6 dic. 2026 | Ocho pruebas unitarias del software. | `pruebas/test_pipeline.py` |
 | 6 dic. 2026 | Reejecución completa de E1–E5 con el método congelado para que todas las cifras salgan del mismo código; informe (Word y PDF) y presentación generados desde los resultados. | `herramientas/generar_informe.py`, `herramientas/generar_presentacion.py`, `informe/`, `presentacion/` |
+| 7 dic. 2026 | Corrección de la historieta: los recuadros técnicos ahora coinciden con las 8 etapas del programa (antes describían CIELAB, distancia L2, Watershed y GLCM). | `historieta/El_ultimo_foco_de_Ecatepec.pdf` |
+| 7 dic. 2026 | Documentos de apoyo: el prompt por fases con el diagrama del pipeline y «El porqué de todo» (justificación, guion de demostración y preguntas frecuentes). | `documentos/` |
+| 7 dic. 2026 | Diario de trabajo con planeación, funciones de cada rol y participación en el programa final; repositorio privado en GitHub. | `bitacora/DIARIO_DE_TRABAJO_PDI_eq6.docx` |
 
 ## Pendiente para el equipo
 
