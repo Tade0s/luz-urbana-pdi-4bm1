@@ -1,0 +1,8 @@
+{'variante': 'sin filtro, sigma 0, sin morfología', 'IoU_gauss8': 0.936, 'IoU_salpimienta2': 0.95, 'IoU_jpeg25': 0.916, 'IoU_mitad': 0.936, 'IoU_medio': 0.935, 'zonas_por_imagen': 3.259}
+{'variante': 'mediana 5, sigma 0, sin morfología', 'IoU_gauss8': 0.967, 'IoU_salpimienta2': 0.98, 'IoU_jpeg25': 0.952, 'IoU_mitad': 0.958, 'IoU_medio': 0.964, 'zonas_por_imagen': 3.222}
+{'variante': 'mediana 5, sigma 0, morfología', 'IoU_gauss8': 0.952, 'IoU_salpimienta2': 0.984, 'IoU_jpeg25': 0.942, 'IoU_mitad': 0.954, 'IoU_medio': 0.958, 'zonas_por_imagen': 2.778}
+{'variante': 'mediana 5, sigma 4, morfología', 'IoU_gauss8': 0.983, 'IoU_salpimienta2': 0.986, 'IoU_jpeg25': 0.979, 'IoU_mitad': 0.981, 'IoU_medio': 0.982, 'zonas_por_imagen': 2.444}
+{'variante': 'mediana 5, sigma 8, morfología', 'IoU_gauss8': 0.98, 'IoU_salpimienta2': 0.973, 'IoU_jpeg25': 0.968, 'IoU_mitad': 0.965, 'IoU_medio': 0.971, 'zonas_por_imagen': 2.111}
+{'variante': 'mediana 5, sigma 12, morfología', 'IoU_gauss8': 0.984, 'IoU_salpimienta2': 0.989, 'IoU_jpeg25': 0.984, 'IoU_mitad': 0.98, 'IoU_medio': 0.984, 'zonas_por_imagen': 1.926}
+{'variante': 'mediana 5, sigma 12, sin morfología', 'IoU_gauss8': 0.982, 'IoU_salpimienta2': 0.989, 'IoU_jpeg25': 0.984, 'IoU_mitad': 0.98, 'IoU_medio': 0.984, 'zonas_por_imagen': 1.963}
+{'variante': 'mediana 5, sigma 12, morfología, sin exclusión', 'IoU_gauss8': 0.984, 'IoU_salpimienta2': 0.988, 'IoU_jpeg25': 0.988, 'IoU_mitad': 0.981, 'IoU_medio': 0.985, 'zonas_por_imagen': 1.852}

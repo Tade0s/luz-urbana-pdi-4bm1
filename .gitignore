@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+.venv/
+_version_anterior_codex/
+_candidatos/
+*.zip
+ZIP_entrega/
+~$*

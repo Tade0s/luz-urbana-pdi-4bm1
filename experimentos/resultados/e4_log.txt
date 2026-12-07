@@ -1,0 +1,12 @@
+original                         F1=0.727 IoU=1.000 dfrac=+0.0 pp
+ruido gaussiano sigma=10         F1=0.723 IoU=0.964 dfrac=+0.4 pp
+sal y pimienta 2 %               F1=0.727 IoU=0.981 dfrac=-0.1 pp
+JPEG calidad 20                  F1=0.725 IoU=0.959 dfrac=-0.1 pp
+desenfoque gaussiano sigma=2     F1=0.720 IoU=0.916 dfrac=-1.0 pp
+resolución 1/2                   F1=0.722 IoU=0.965 dfrac=-0.3 pp
+resolución 1/4                   F1=0.722 IoU=0.933 dfrac=-0.6 pp
+brillo x0.7 (menos exposición)   F1=0.665 IoU=0.493 dfrac=+17.5 pp
+brillo x1.4 (más exposición)     F1=0.657 IoU=0.418 dfrac=-8.6 pp
+gamma 0.8 (aclara sombras)       F1=0.634 IoU=0.373 dfrac=-10.9 pp
+gamma 1.25 (oscurece sombras)    F1=0.664 IoU=0.518 dfrac=+17.7 pp
+contraste x0.8                   F1=0.586 IoU=0.279 dfrac=-13.9 pp

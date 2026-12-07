@@ -1,0 +1,36 @@
+{
+ "etapas_n002": {
+  "pixeles_roi_validos": 140345,
+  "fraccion_oscura": 0.8181,
+  "porcentaje_oscuro": 81.8,
+  "umbral": 45,
+  "L_media": 29.5,
+  "L_p10": 6.0,
+  "uniformidad_aparente": 0.203,
+  "fuentes_luz": 12,
+  "fuentes_puntuales": 10,
+  "fraccion_saturada": 0.0006,
+  "categoria": 3,
+  "categoria_texto": "Iluminación aparente deficiente",
+  "zonas_oscuras": 1
+ },
+ "fourier": {
+  "max_dif_espacial_vs_frecuencia": 0.01068115234375,
+  "media_dif": 0.00027003444847650826
+ },
+ "aciertos": [
+  "n063",
+  "n065",
+  "n069"
+ ],
+ "fallos": [
+  "n014",
+  "n067",
+  "n056"
+ ],
+ "exposicion": {
+  "n035": 5.0,
+  "n036": 100.0,
+  "n035_x0.6": 45.7
+ }
+}

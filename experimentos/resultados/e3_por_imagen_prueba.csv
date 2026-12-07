@@ -1,0 +1,53 @@
+id,categoria_ref,categoria_pred,fraccion_oscura,L_media,celdas_eval,celdas_D_ref,TP,FP,FN,TN,exactitud,etiquetas
+n001,1,1,0.0073,95.1,5,0,0,0,0,5,1.0,callejon sodio vehiculos
+n002,3,3,0.8181,29.5,11,9,8,1,1,1,0.8182,calle luminaria_unica
+n003,2,2,0.2097,68.1,12,6,2,0,4,6,0.6667,calle_comercial guirnaldas peatones
+n005,2,2,0.2678,68.8,20,10,6,0,4,10,0.8,avenida vista_elevada faros
+n006,1,1,0.0177,180.5,13,0,0,0,0,13,1.0,avenida led
+n008,1,1,0.0098,106.9,22,0,0,0,0,22,1.0,avenida exposicion_larga
+n013,1,2,0.2344,65.8,12,0,0,1,0,11,0.9167,residencial hdr vehiculos
+n014,3,2,0.1605,68.7,14,11,0,0,11,3,0.2143,paseo ruido
+n017,2,2,0.2847,86.1,2,0,0,0,0,2,1.0,callejon vista_elevada vehiculos
+n018,1,1,0.0455,132.3,11,0,0,0,0,11,1.0,calle led destello vehiculos
+n019,2,1,0.0452,81.0,7,2,0,0,2,5,0.7143,callejon comercio peatones
+n022,1,3,0.3938,63.2,10,1,1,3,0,6,0.7,calle_comercial mojado reflejos
+n023,3,3,0.9447,15.5,24,21,21,3,0,0,0.875,plaza destello luminarias_decorativas
+n024,3,4,0.9999,12.2,8,8,8,0,0,0,1.0,callejon crepusculo
+n025,1,2,0.2308,62.6,7,0,0,1,0,6,0.8571,callejon empedrado
+n026,2,3,0.6566,47.0,16,4,4,7,0,5,0.5625,calle_comercial mojado reflejos faros
+n027,2,3,0.3116,69.0,17,9,4,0,5,8,0.7059,calle_comercial banqueta
+n028,1,1,0.0507,71.1,11,0,0,0,0,11,1.0,sendero exposicion_larga vegetacion
+n029,1,2,0.2277,87.0,21,0,0,3,0,18,0.8571,avenida mojado reflejos
+n030,1,1,0.0053,94.7,24,0,0,0,0,24,1.0,calle mojado reflejos faros
+n032,3,3,0.7319,37.7,24,21,16,3,5,0,0.6667,avenida luminaria_unica
+n033,2,1,0.0354,96.9,15,7,0,0,7,8,0.5333,interseccion mojado
+n034,2,3,0.3953,63.9,13,9,4,0,5,4,0.6154,avenida faros ruido desenfoque
+n037,1,1,0.05,159.1,13,2,0,0,2,11,0.8462,calle led sombras vegetacion
+n038,1,1,0.0367,107.3,22,0,0,1,0,21,0.9545,avenida led
+n039,1,1,0.0855,127.0,10,1,0,0,1,9,0.9,avenida led vineteo banqueta
+n042,1,1,0.0121,102.1,20,0,0,0,0,20,1.0,calle empedrado
+n043,1,2,0.2029,56.1,16,0,0,2,0,14,0.875,residencial perspectiva_baja sodio
+n044,1,2,0.1964,68.3,15,2,1,1,1,12,0.8667,calle_peatonal peatones
+n045,2,3,0.3742,58.5,8,4,3,0,1,4,0.875,calle mojado reflejos encharcamiento
+n046,1,1,0.0,130.1,4,0,0,0,0,4,1.0,calle banqueta sodio
+n051,2,3,0.7936,35.2,6,4,4,1,0,1,0.8333,residencial faros vehiculos sodio
+n052,1,1,0.0371,105.2,24,0,0,1,0,23,0.9583,interseccion destello
+n053,1,1,0.0348,102.4,18,0,0,0,0,18,1.0,residencial perspectiva_baja led
+n054,4,3,0.6063,50.1,18,11,10,1,1,6,0.8889,sendero muy_oscuro flash ruido
+n055,1,2,0.2002,49.3,16,0,0,3,0,13,0.8125,parque sendero sodio sombras
+n056,2,1,0.1278,83.9,11,7,1,0,6,4,0.4545,residencial niebla sodio vehiculos
+n058,4,4,0.9999,5.0,13,13,13,0,0,0,1.0,calle muy_oscuro luminaria_unica vegetacion
+n060,2,1,0.1154,75.4,12,0,0,0,0,12,1.0,carretera vegetacion crepusculo
+n061,2,3,0.6051,46.2,23,12,11,2,1,9,0.8696,residencial sodio vehiculos
+n062,2,1,0.1253,71.8,9,3,0,1,3,5,0.5556,parque sendero vegetacion
+n063,1,1,0.1472,76.1,15,1,1,0,0,14,1.0,paseo peatones hdr led
+n064,1,1,0.0628,116.2,11,0,0,0,0,11,1.0,sendero nieve residencial
+n065,1,1,0.1484,98.5,14,2,2,0,0,12,1.0,calle nieve sodio crepusculo
+n066,1,1,0.0108,125.2,24,0,0,0,0,24,1.0,avenida nieve
+n067,2,2,0.2227,58.6,10,8,1,0,7,2,0.3,estacionamiento vista_elevada vehiculos reflector
+n069,3,3,0.9362,24.5,21,20,20,0,0,1,1.0,estacionamiento crepusculo
+n070,1,3,0.3161,50.8,7,0,0,2,0,5,0.7143,estacionamiento sodio
+n072,1,2,0.1546,56.6,17,0,0,3,0,14,0.8235,estacionamiento crepusculo exposicion_larga
+n073,1,2,0.1506,94.6,10,0,0,1,0,9,0.9,plaza sodio destello
+n076,1,1,0.0242,76.4,18,0,0,0,0,18,1.0,paso_inferior ciclovia crepusculo
+n079,3,3,0.7038,36.0,13,11,8,1,3,1,0.6923,estacionamiento niebla vehiculos

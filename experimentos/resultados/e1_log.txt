@@ -1,0 +1,65 @@
+Desarrollo: 27 imágenes
+A_umbral      fijo T=20                    F1=0.470 kappa=0.374 P=1.000 S=0.307
+A_umbral      fijo T=25                    F1=0.586 kappa=0.489 P=1.000 S=0.414
+A_umbral      fijo T=30                    F1=0.670 kappa=0.576 P=0.986 S=0.507
+A_umbral      fijo T=35                    F1=0.751 kappa=0.667 P=0.966 S=0.614
+A_umbral      fijo T=40                    F1=0.825 kappa=0.755 P=0.929 S=0.743
+A_umbral      fijo T=45                    F1=0.845 kappa=0.779 P=0.924 S=0.779
+A_umbral      fijo T=50                    F1=0.834 kappa=0.758 P=0.863 S=0.807
+A_umbral      fijo T=55                    F1=0.831 kappa=0.748 P=0.819 S=0.843
+A_umbral      fijo T=60                    F1=0.797 kappa=0.687 P=0.735 S=0.871
+A_umbral      fijo T=65                    F1=0.786 kappa=0.662 P=0.694 S=0.907
+A_umbral      fijo T=70                    F1=0.749 kappa=0.592 P=0.634 S=0.914
+A_umbral      fijo T=75                    F1=0.715 kappa=0.526 P=0.584 S=0.921
+A_umbral      fijo T=80                    F1=0.697 kappa=0.492 P=0.561 S=0.921
+A_umbral      fijo T=85                    F1=0.693 kappa=0.477 P=0.545 S=0.950
+A_umbral      fijo T=90                    F1=0.672 kappa=0.434 P=0.520 S=0.950
+A_umbral      otsu                         F1=0.581 kappa=0.266 P=0.440 S=0.857
+A_umbral      kapur                        F1=0.576 kappa=0.248 P=0.429 S=0.879
+A_umbral      relativo 0.3·mediana         F1=0.042 kappa=0.024 P=0.750 S=0.021
+A_umbral      relativo 0.5·mediana         F1=0.182 kappa=0.092 P=0.600 S=0.107
+A_umbral      relativo 0.7·mediana         F1=0.373 kappa=0.202 P=0.565 S=0.279
+A_umbral      relativo 0.9·mediana         F1=0.461 kappa=0.182 P=0.439 S=0.486
+B_sigma       sigma=0                      F1=0.857 kappa=0.794 P=0.905 S=0.814
+B_sigma       sigma=4                      F1=0.845 kappa=0.779 P=0.924 S=0.779
+B_sigma       sigma=8                      F1=0.840 kappa=0.773 P=0.923 S=0.771
+B_sigma       sigma=12                     F1=0.836 kappa=0.767 P=0.922 S=0.764
+B_sigma       sigma=20                     F1=0.836 kappa=0.767 P=0.922 S=0.764
+B_sigma       sigma=32                     F1=0.821 kappa=0.748 P=0.928 S=0.736
+C_filtro      ninguno 1                    F1=0.834 kappa=0.763 P=0.908 S=0.771
+C_filtro      mediana 3                    F1=0.842 kappa=0.774 P=0.916 S=0.779
+C_filtro      mediana 5                    F1=0.845 kappa=0.779 P=0.924 S=0.779
+C_filtro      mediana 7                    F1=0.848 kappa=0.785 P=0.932 S=0.779
+C_filtro      gaussiano 5                  F1=0.833 kappa=0.762 P=0.915 S=0.764
+C_filtro      bilateral 7                  F1=0.837 kappa=0.768 P=0.915 S=0.771
+D_preproceso  ninguno                      F1=0.845 kappa=0.779 P=0.924 S=0.779
+D_preproceso  ecualizacion                 F1=0.194 kappa=0.139 P=1.000 S=0.107
+D_preproceso  clahe                        F1=0.569 kappa=0.469 P=0.982 S=0.400
+D_preproceso  gamma                        F1=0.158 kappa=0.112 P=1.000 S=0.086
+E_fuentes     excluir=True                 F1=0.845 kappa=0.779 P=0.924 S=0.779
+E_fuentes     excluir=False                F1=0.844 kappa=0.779 P=0.931 S=0.771
+F_morfologia  apertura 1 / cierre 1        F1=0.840 kappa=0.773 P=0.923 S=0.771
+F_morfologia  apertura 5 / cierre 1        F1=0.840 kappa=0.773 P=0.923 S=0.771
+F_morfologia  apertura 1 / cierre 11       F1=0.845 kappa=0.779 P=0.924 S=0.779
+F_morfologia  apertura 5 / cierre 11       F1=0.845 kappa=0.779 P=0.924 S=0.779
+F_morfologia  apertura 9 / cierre 21       F1=0.845 kappa=0.779 P=0.924 S=0.779
+G_combinado   ecualizacion + otsu          F1=0.510 kappa=0.234 P=0.460 S=0.571
+G_combinado   clahe + otsu                 F1=0.584 kappa=0.267 P=0.439 S=0.871
+H_conjunto    sigma=0, T=35                F1=0.776 kappa=0.695 P=0.948 S=0.657
+H_conjunto    sigma=0, T=40                F1=0.827 kappa=0.755 P=0.921 S=0.750
+H_conjunto    sigma=0, T=45                F1=0.857 kappa=0.794 P=0.905 S=0.814
+H_conjunto    sigma=0, T=50                F1=0.842 kappa=0.770 P=0.865 S=0.821
+H_conjunto    sigma=0, T=55                F1=0.826 kappa=0.737 P=0.791 S=0.864
+H_conjunto    sigma=0, T=60                F1=0.800 kappa=0.689 P=0.729 S=0.886
+H_conjunto    sigma=4, T=35                F1=0.751 kappa=0.667 P=0.966 S=0.614
+H_conjunto    sigma=4, T=40                F1=0.825 kappa=0.755 P=0.929 S=0.743
+H_conjunto    sigma=4, T=45                F1=0.845 kappa=0.779 P=0.924 S=0.779
+H_conjunto    sigma=4, T=50                F1=0.834 kappa=0.758 P=0.863 S=0.807
+H_conjunto    sigma=4, T=55                F1=0.831 kappa=0.748 P=0.819 S=0.843
+H_conjunto    sigma=4, T=60                F1=0.797 kappa=0.687 P=0.735 S=0.871
+H_conjunto    sigma=12, T=35               F1=0.738 kappa=0.652 P=0.976 S=0.593
+H_conjunto    sigma=12, T=40               F1=0.818 kappa=0.746 P=0.944 S=0.721
+H_conjunto    sigma=12, T=45               F1=0.836 kappa=0.767 P=0.922 S=0.764
+H_conjunto    sigma=12, T=50               F1=0.821 kappa=0.740 P=0.859 S=0.786
+H_conjunto    sigma=12, T=55               F1=0.824 kappa=0.740 P=0.827 S=0.821
+H_conjunto    sigma=12, T=60               F1=0.813 kappa=0.714 P=0.762 S=0.871

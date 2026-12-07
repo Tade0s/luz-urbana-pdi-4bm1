@@ -1,0 +1,72 @@
+desarrollo Final: mediana + paso bajo (sigma 4) + T=45 + morfología F1=0.845 kappa=0.779
+prueba     Final: mediana + paso bajo (sigma 4) + T=45 + morfología F1=0.727 kappa=0.622
+desarrollo Sin paso bajo (sigma 0), T=45                           F1=0.857 kappa=0.794
+prueba     Sin paso bajo (sigma 0), T=45                           F1=0.719 kappa=0.606
+desarrollo Otsu sobre L                                            F1=0.581 kappa=0.266
+prueba     Otsu sobre L                                            F1=0.558 kappa=0.282
+desarrollo Kapur sobre L                                           F1=0.576 kappa=0.248
+prueba     Kapur sobre L                                           F1=0.549 kappa=0.215
+desarrollo Relativo 0.7 x mediana                                  F1=0.373 kappa=0.202
+prueba     Relativo 0.7 x mediana                                  F1=0.360 kappa=0.210
+desarrollo Ecualización + Otsu                                     F1=0.510 kappa=0.234
+prueba     Ecualización + Otsu                                     F1=0.504 kappa=0.246
+desarrollo CLAHE + Otsu                                            F1=0.584 kappa=0.267
+prueba     CLAHE + Otsu                                            F1=0.511 kappa=0.191
+desarrollo CLAHE + T=45                                            F1=0.569 kappa=0.469
+prueba     CLAHE + T=45                                            F1=0.576 kappa=0.481
+desarrollo Watershed                                               F1=0.815 kappa=0.736
+prueba     Watershed                                               F1=0.698 kappa=0.583
+{
+ "n_desarrollo": 27,
+ "n_prueba": 52,
+ "cortes_desarrollo": [
+  0.15,
+  0.3,
+  0.95
+ ],
+ "prueba_roi_horizonte": {
+  "TP": 147,
+  "FP": 41,
+  "FN": 72,
+  "TN": 477,
+  "precision": 0.7819148936170213,
+  "sensibilidad": 0.6712328767123288,
+  "especificidad": 0.9208494208494209,
+  "F1": 0.7223587223587223,
+  "exactitud_balanceada": 0.7960411487808748,
+  "kappa": 0.617301197068217,
+  "IoU": 0.5653846153846154
+ },
+ "categoria_exactitud": 0.5384615384615384,
+ "categoria_a_una_distancia": 0.9615384615384616,
+ "categoria_confusion_filas_ref_cols_pred": [
+  [
+   18,
+   8,
+   2,
+   0
+  ],
+  [
+   5,
+   4,
+   6,
+   0
+  ],
+  [
+   0,
+   1,
+   5,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ]
+ ],
+ "spearman_fraccion_vs_categoria": {
+  "rho": 0.6809101074953712,
+  "p": 2.7825205925054716e-08
+ }
+}

@@ -1,0 +1,9 @@
+variante,IoU_gauss8,IoU_salpimienta2,IoU_jpeg25,IoU_mitad,IoU_medio,zonas_por_imagen
+"sin filtro, sigma 0, sin morfología",0.9357,0.9499,0.9162,0.9362,0.9345,3.2593
+"mediana 5, sigma 0, sin morfología",0.9667,0.9801,0.9518,0.958,0.9642,3.2222
+"mediana 5, sigma 0, morfología",0.952,0.9843,0.9416,0.9536,0.9579,2.7778
+"mediana 5, sigma 4, morfología",0.9827,0.9857,0.979,0.9808,0.9821,2.4444
+"mediana 5, sigma 8, morfología",0.9799,0.9729,0.9676,0.9655,0.9714,2.1111
+"mediana 5, sigma 12, morfología",0.9841,0.989,0.9843,0.9802,0.9844,1.9259
+"mediana 5, sigma 12, sin morfología",0.9825,0.9888,0.9844,0.9803,0.984,1.963
+"mediana 5, sigma 12, morfología, sin exclusión",0.9839,0.9883,0.9876,0.9812,0.9853,1.8519

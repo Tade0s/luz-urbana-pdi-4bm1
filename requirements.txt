@@ -1,0 +1,10 @@
+# Aplicación (núcleo y GUI)
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+customtkinter==6.0.0
+pillow==13.0.0
+# Experimentos y figuras
+matplotlib==3.11.0
+scipy==1.17.1
+# Construcción del ejecutable (opcional)
+pyinstaller==6.20.0

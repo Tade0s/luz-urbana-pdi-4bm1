@@ -1,0 +1,84 @@
+{
+  "n_desarrollo": 27,
+  "n_prueba": 52,
+  "cortes_desarrollo": [
+    0.15,
+    0.3,
+    0.95
+  ],
+  "prueba_roi_horizonte": {
+    "TP": 147,
+    "FP": 41,
+    "FN": 72,
+    "TN": 477,
+    "precision": 0.7819148936170213,
+    "sensibilidad": 0.6712328767123288,
+    "especificidad": 0.9208494208494209,
+    "F1": 0.7223587223587223,
+    "exactitud_balanceada": 0.7960411487808748,
+    "kappa": 0.617301197068217,
+    "IoU": 0.5653846153846154
+  },
+  "prueba_final": {
+    "metodo": "Final: mediana + paso bajo (sigma 4) + T=45 + morfología",
+    "conjunto": "prueba",
+    "TP": 149,
+    "FP": 42,
+    "FN": 70,
+    "TN": 476,
+    "precision": 0.7801047120418848,
+    "sensibilidad": 0.680365296803653,
+    "especificidad": 0.918918918918919,
+    "F1": 0.726829268292683,
+    "exactitud_balanceada": 0.799642107861286,
+    "kappa": 0.6222450025627884,
+    "IoU": 0.5708812260536399
+  },
+  "desarrollo_final": {
+    "metodo": "Final: mediana + paso bajo (sigma 4) + T=45 + morfología",
+    "conjunto": "desarrollo",
+    "TP": 109,
+    "FP": 9,
+    "FN": 31,
+    "TN": 282,
+    "precision": 0.923728813559322,
+    "sensibilidad": 0.7785714285714286,
+    "especificidad": 0.9690721649484536,
+    "F1": 0.8449612403100775,
+    "exactitud_balanceada": 0.8738217967599411,
+    "kappa": 0.7794211724967374,
+    "IoU": 0.7315436241610739
+  },
+  "categoria_exactitud": 0.5384615384615384,
+  "categoria_a_una_distancia": 0.9615384615384616,
+  "categoria_confusion_filas_ref_cols_pred": [
+    [
+      18,
+      8,
+      2,
+      0
+    ],
+    [
+      5,
+      4,
+      6,
+      0
+    ],
+    [
+      0,
+      1,
+      5,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ]
+  ],
+  "spearman_fraccion_vs_categoria": {
+    "rho": 0.6809101074953712,
+    "p": 2.7825205925054716e-08
+  }
+}

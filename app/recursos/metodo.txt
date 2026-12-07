@@ -1,0 +1,35 @@
+Qué hace el programa
+
+Luz Urbana marca las partes del suelo que se ven oscuras en una fotografía nocturna de una calle, banqueta, sendero o estacionamiento. Usa solo procesamiento digital de imágenes clásico: no usa aprendizaje automático ni modelos entrenados.
+
+Cómo usarlo
+
+1. Abre una fotografía o elige un ejemplo.
+2. Indica la zona de análisis. «Horizonte» analiza todo lo que queda por debajo de una línea horizontal. «Polígono» permite rodear el suelo con clics; es la opción más precisa cuando hay fachadas, vehículos o vegetación. «Imagen completa» analiza todo.
+3. Pulsa «Analizar». Arrastra el divisor ámbar para comparar la foto original con el resultado.
+4. «Exportar resultados» guarda las imágenes y un reporte JSON con los indicadores y las zonas.
+
+Pipeline del método final
+
+1. Redimensionado a 960 px en el lado mayor.
+2. Luminancia Y = 0.299 R + 0.587 G + 0.114 B.
+3. Filtro de mediana de 5 × 5.
+4. Detección de fuentes de luz y reflejos: píxeles casi saturados (≥ 240) y picos del top-hat blanco. Se describen por área y circularidad 4πA/P² y se excluyen con una dilatación de 9 px.
+5. Iluminación aparente L: promedio gaussiano (σ = 4 px) calculado en el dominio de Fourier y normalizado por la máscara válida.
+6. Umbral absoluto: un píxel es aparentemente oscuro si L ≤ 45.
+7. Apertura (elipse de 5 px) y cierre (elipse de 11 px); se descartan zonas menores al 0.3 % de la zona de análisis.
+8. Componentes conexas: cada zona oscura con su área, su L media y su posición.
+9. Categoría de la escena según la fracción oscura: < 15 % adecuada, 15-30 % parcial, 30-95 % deficiente, ≥ 95 % muy oscura.
+
+Los parámetros se eligieron con 27 fotografías de desarrollo y se evaluaron después con 52 fotografías de prueba que no se usaron para ajustar. En prueba, la detección por celdas obtuvo F1 = 0.73 y kappa de Cohen = 0.62. Otsu (0.56), Kapur (0.55), CLAHE + Otsu (0.51) y Watershed (0.70) quedaron por debajo.
+
+Qué no puede afirmar
+
+• El programa mide intensidad digital de la foto (0-255), no iluminancia en lux. No verifica normas de alumbrado ni si una luminaria funciona.
+• La exposición automática, el modo nocturno, el HDR y la edición cambian el resultado. Un cambio de brillo de ×0.7 alteró la fracción oscura en 17 puntos porcentuales en promedio.
+• Un pavimento oscuro (asfalto nuevo, superficie mojada) y una calle con poca luz pueden producir exactamente la misma imagen.
+• La niebla y los faros de los vehículos aclaran la imagen aunque el alumbrado público sea escaso. Los reflejos en suelo mojado se excluyen como fuentes brillantes.
+• Para conclusiones físicas se necesita un luxómetro o una cámara calibrada con exposición fija.
+
+Proyecto final de Procesamiento Digital de Imágenes · ESCOM-IPN · Grupo 4BM1 · 2026.
+Fotografías de ejemplo: Wikimedia Commons, licencias CC BY, CC BY-SA y CC0 (ver ejemplos/CREDITOS.txt).
