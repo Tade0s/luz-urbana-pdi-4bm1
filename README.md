@@ -17,8 +17,8 @@ El programa toma una fotografía nocturna de una calle, banqueta, sendero o esta
 | `herramientas/` | Scripts que se usaron una vez para descargar candidatas, armar el conjunto y generar hojas de anotación. |
 | `informe/` | Informe en Word y PDF. |
 | `presentacion/` | Presentación editable (PPTX, importable en Canva) y guion. |
-| `bitacora/` | Bitácora del desarrollo, registro del equipo y Diario de trabajo (Word). |
-| `documentos/` | El prompt por fases con el que se construyó el programa y «El porqué de todo» (justificación de cada decisión, guion de demostración y preguntas frecuentes). |
+| `bitacora/` | **Diario de trabajo** (actividades, qué hizo cada integrante y reflexiones) y **Bitácora del proyecto** (flujo de trabajo, prompts, pruebas, fallos y correcciones, del video a GitHub), ambos en Word; registro en Markdown. |
+| `documentos/` | **Documentación técnica** (pipeline, módulos, parámetros, experimentos, resultados y el prompt por fases), el prompt por fases y «El porqué de todo» (justificación, guion de demostración y preguntas frecuentes). |
 | `historieta/` | «El último foco de Ecatepec», con recuadros técnicos alineados con las 8 etapas del programa. |
 
 ## Usar el ejecutable
