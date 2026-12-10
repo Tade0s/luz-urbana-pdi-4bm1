@@ -17,3 +17,5 @@ Para repetir la auditoría desde la raíz del repositorio (no escribe nada fuera
     python auditoria/codigo/auditar.py . auditoria/evidencias_repetidas
 
 El registro de lo que aprendimos y cómo nos sentimos está en el Diario de trabajo (`bitacora/DIARIO_DE_TRABAJO_PDI_eq6.docx`), sección 13.
+
+**Ficha editable para el equipo auditor** (Google Docs, cualquiera con el enlace puede escribir): https://docs.google.com/document/d/10yPgCjksFQOvj3JYFe8gpJ2fw5tfDdO5xT3pMU1MR38/edit

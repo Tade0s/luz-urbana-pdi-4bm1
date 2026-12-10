@@ -27,7 +27,8 @@ Propuesta para la v3_Calibrada:
 Lo comprobaremos con el mismo protocolo de la v2: ajustar solo con las fotos de desarrollo y evaluar una sola vez con las 52 de prueba.
 
 ## Publicación 4 · Ficha de Auditoría (plantilla para el equipo auditor)
-Adjuntar: `Ficha_Auditoria_Eq6_v2.pdf` y el enlace al documento editable en Google Docs.
+Adjuntar: `Ficha_Auditoria_Eq6_v2.pdf`.
+Ficha editable (cualquiera con el enlace puede escribir): https://docs.google.com/document/d/10yPgCjksFQOvj3JYFe8gpJ2fw5tfDdO5xT3pMU1MR38/edit
 
 **Equipo 6 · Luz Urbana · Ficha de Auditoría**
 Aquí está la plantilla de la actividad con nuestros dos casos (Eq6_Img026_v2 y Eq6_Img014_v2). Llenamos las secciones 1 y 2. La sección 3 (dictamen técnico) es para el equipo auditor: pueden escribir directo en el documento de Google Docs. Las secciones 4 y 5 las completamos nosotros después de la réplica.
