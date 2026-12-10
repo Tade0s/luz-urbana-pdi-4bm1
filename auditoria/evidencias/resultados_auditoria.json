@@ -1,0 +1,490 @@
+{
+ "version_pipeline": "v2",
+ "parametros": {
+  "lado_max": 960,
+  "preproceso": "ninguno",
+  "filtro": "mediana",
+  "mediana": 5,
+  "excluir_fuentes": true,
+  "umbral_saturacion": 240,
+  "tophat_radio": 15,
+  "tophat_umbral": 60,
+  "dilatacion_fuentes": 9,
+  "sigma_iluminacion": 4.0,
+  "metodo_umbral": "fijo",
+  "umbral_fijo": 45,
+  "factor_relativo": 0.5,
+  "apertura": 5,
+  "cierre": 11,
+  "area_min_roi": 0.003,
+  "horizonte": 0.45,
+  "cortes_categoria": [
+   0.15,
+   0.3,
+   0.95
+  ]
+ },
+ "sha256_codigo": {
+  "app/iluminacion/pipeline.py": "99fba51a0171edc036ce7569cdf3233e46674a75271e4df03a852adf7de1fb6c",
+  "app/iluminacion/umbrales.py": "746f7a3d622f1fb6dc5140a8c991b514e380b6f2d29c8c7bdca8ec2d0ce1db74",
+  "app/interfaz.py": "ad9e16d2b610978e4b9d067c35946a7a0208fff636701da9d268bfdbabdfc65c"
+ },
+ "casos": {
+  "n026": {
+   "archivo_base": "Eq6_Img026_v2",
+   "indicadores": {
+    "pixeles_roi_validos": 169924,
+    "fraccion_oscura": 0.6566,
+    "porcentaje_oscuro": 65.7,
+    "umbral": 45,
+    "L_media": 47.0,
+    "L_p10": 17.0,
+    "uniformidad_aparente": 0.361,
+    "fuentes_luz": 187,
+    "fuentes_puntuales": 151,
+    "fraccion_saturada": 0.0157,
+    "categoria": 3,
+    "categoria_texto": "Iluminación aparente deficiente",
+    "zonas_oscuras": 3
+   },
+   "categoria_referencia": 2,
+   "celdas_evaluadas": 16,
+   "celdas_D_ref": 4,
+   "metricas_celdas": {
+    "TP": 4,
+    "FP": 7,
+    "FN": 0,
+    "TN": 5,
+    "precision": 0.36363636363636365,
+    "sensibilidad": 1.0,
+    "especificidad": 0.4166666666666667,
+    "F1": 0.5333333333333333,
+    "exactitud_balanceada": 0.7083333333333334,
+    "kappa": 0.2631578947368421,
+    "IoU": 0.36363636363636365
+   },
+   "pct_oscuro_referencia_aprox": 25.0,
+   "medias_por_tipo": {
+    "VP": {
+     "L_media": 33.7,
+     "Y_media": 40.8,
+     "pct_excluido_por_fuentes": 7.4,
+     "pct_celda_en_mascara": 82.6
+    },
+    "FP": {
+     "L_media": 33.9,
+     "Y_media": 44.0,
+     "pct_excluido_por_fuentes": 11.4,
+     "pct_celda_en_mascara": 82.7
+    },
+    "FN": {
+     "L_media": null,
+     "Y_media": null,
+     "pct_excluido_por_fuentes": null,
+     "pct_celda_en_mascara": null
+    },
+    "VN": {
+     "L_media": 84.9,
+     "Y_media": 112.0,
+     "pct_excluido_por_fuentes": 32.1,
+     "pct_celda_en_mascara": 13.5
+    }
+   },
+   "celdas": [
+    {
+     "celda": "E1",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 95.4,
+     "Y_media": 29.3,
+     "L_media": 26.7,
+     "L_p10": 19.5,
+     "pct_excluido_por_fuentes": 5.0
+    },
+    {
+     "celda": "E2",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 95.5,
+     "Y_media": 31.5,
+     "L_media": 30.7,
+     "L_p10": 20.5,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "E3",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 78.2,
+     "Y_media": 48.9,
+     "L_media": 41.7,
+     "L_p10": 27.1,
+     "pct_excluido_por_fuentes": 5.7
+    },
+    {
+     "celda": "E4",
+     "referencia": "D",
+     "prediccion": "D",
+     "resultado": "VP",
+     "pct_celda_en_mascara": 74.2,
+     "Y_media": 49.7,
+     "L_media": 38.3,
+     "L_p10": 17.1,
+     "pct_excluido_por_fuentes": 9.2
+    },
+    {
+     "celda": "E5",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 54.0,
+     "Y_media": 62.5,
+     "L_media": 45.4,
+     "L_p10": 15.4,
+     "pct_excluido_por_fuentes": 16.3
+    },
+    {
+     "celda": "E6",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 23.2,
+     "Y_media": 86.3,
+     "L_media": 79.8,
+     "L_p10": 24.7,
+     "pct_excluido_por_fuentes": 12.7
+    },
+    {
+     "celda": "E7",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 0.0,
+     "Y_media": 139.5,
+     "L_media": 129.8,
+     "L_p10": 74.9,
+     "pct_excluido_por_fuentes": 49.8
+    },
+    {
+     "celda": "E8",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 0.0,
+     "Y_media": 102.4,
+     "L_media": 101.2,
+     "L_p10": 75.2,
+     "pct_excluido_por_fuentes": 0.6
+    },
+    {
+     "celda": "F1",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 99.9,
+     "Y_media": 34.0,
+     "L_media": 17.5,
+     "L_p10": 14.4,
+     "pct_excluido_por_fuentes": 20.9
+    },
+    {
+     "celda": "F2",
+     "referencia": "D",
+     "prediccion": "D",
+     "resultado": "VP",
+     "pct_celda_en_mascara": 97.3,
+     "Y_media": 28.3,
+     "L_media": 27.8,
+     "L_p10": 20.3,
+     "pct_excluido_por_fuentes": 2.3
+    },
+    {
+     "celda": "F3",
+     "referencia": "D",
+     "prediccion": "D",
+     "resultado": "VP",
+     "pct_celda_en_mascara": 75.8,
+     "Y_media": 39.5,
+     "L_media": 37.1,
+     "L_p10": 18.9,
+     "pct_excluido_por_fuentes": 3.7
+    },
+    {
+     "celda": "F4",
+     "referencia": "D",
+     "prediccion": "D",
+     "resultado": "VP",
+     "pct_celda_en_mascara": 83.1,
+     "Y_media": 45.7,
+     "L_media": 31.7,
+     "L_p10": 13.8,
+     "pct_excluido_por_fuentes": 14.3
+    },
+    {
+     "celda": "F5",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 84.9,
+     "Y_media": 50.4,
+     "L_media": 31.8,
+     "L_p10": 16.7,
+     "pct_excluido_por_fuentes": 22.9
+    },
+    {
+     "celda": "F6",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 37.0,
+     "Y_media": 72.3,
+     "L_media": 51.5,
+     "L_p10": 22.9,
+     "pct_excluido_por_fuentes": 19.1
+    },
+    {
+     "celda": "F7",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 7.5,
+     "Y_media": 159.5,
+     "L_media": 62.1,
+     "L_p10": 44.6,
+     "pct_excluido_por_fuentes": 78.3
+    },
+    {
+     "celda": "F8",
+     "referencia": "I",
+     "prediccion": "D",
+     "resultado": "FP",
+     "pct_celda_en_mascara": 71.1,
+     "Y_media": 51.6,
+     "L_media": 43.3,
+     "L_p10": 25.8,
+     "pct_excluido_por_fuentes": 9.1
+    }
+   ]
+  },
+  "n014": {
+   "archivo_base": "Eq6_Img014_v2",
+   "indicadores": {
+    "pixeles_roi_validos": 182940,
+    "fraccion_oscura": 0.1605,
+    "porcentaje_oscuro": 16.0,
+    "umbral": 45,
+    "L_media": 68.7,
+    "L_p10": 40.0,
+    "uniformidad_aparente": 0.582,
+    "fuentes_luz": 112,
+    "fuentes_puntuales": 91,
+    "fraccion_saturada": 0.0064,
+    "categoria": 2,
+    "categoria_texto": "Iluminación aparente parcial",
+    "zonas_oscuras": 6
+   },
+   "categoria_referencia": 3,
+   "celdas_evaluadas": 14,
+   "celdas_D_ref": 11,
+   "metricas_celdas": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 11,
+    "TN": 3,
+    "precision": 0.0,
+    "sensibilidad": 0.0,
+    "especificidad": 1.0,
+    "F1": 0.0,
+    "exactitud_balanceada": 0.5,
+    "kappa": 0.0,
+    "IoU": 0.0
+   },
+   "pct_oscuro_referencia_aprox": 78.6,
+   "medias_por_tipo": {
+    "VP": {
+     "L_media": null,
+     "Y_media": null,
+     "pct_excluido_por_fuentes": null,
+     "pct_celda_en_mascara": null
+    },
+    "FP": {
+     "L_media": null,
+     "Y_media": null,
+     "pct_excluido_por_fuentes": null,
+     "pct_celda_en_mascara": null
+    },
+    "FN": {
+     "L_media": 63.7,
+     "Y_media": 66.6,
+     "pct_excluido_por_fuentes": 4.0,
+     "pct_celda_en_mascara": 19.0
+    },
+    "VN": {
+     "L_media": 95.2,
+     "Y_media": 109.5,
+     "pct_excluido_por_fuentes": 28.5,
+     "pct_celda_en_mascara": 0.5
+    }
+   },
+   "celdas": [
+    {
+     "celda": "E3",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 0.0,
+     "Y_media": 134.5,
+     "L_media": 106.1,
+     "L_p10": 78.7,
+     "pct_excluido_por_fuentes": 46.6
+    },
+    {
+     "celda": "E4",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 1.5,
+     "Y_media": 86.9,
+     "L_media": 80.6,
+     "L_p10": 57.8,
+     "pct_excluido_por_fuentes": 18.9
+    },
+    {
+     "celda": "E5",
+     "referencia": "I",
+     "prediccion": "I",
+     "resultado": "VN",
+     "pct_celda_en_mascara": 0.0,
+     "Y_media": 107.0,
+     "L_media": 98.8,
+     "L_p10": 70.3,
+     "pct_excluido_por_fuentes": 20.0
+    },
+    {
+     "celda": "E6",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 7.0,
+     "Y_media": 95.1,
+     "L_media": 70.2,
+     "L_p10": 41.6,
+     "pct_excluido_por_fuentes": 33.7
+    },
+    {
+     "celda": "E7",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 18.6,
+     "Y_media": 70.4,
+     "L_media": 68.0,
+     "L_p10": 35.7,
+     "pct_excluido_por_fuentes": 2.5
+    },
+    {
+     "celda": "E8",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 47.5,
+     "Y_media": 49.2,
+     "L_media": 44.8,
+     "L_p10": 20.9,
+     "pct_excluido_por_fuentes": 5.6
+    },
+    {
+     "celda": "F1",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 17.5,
+     "Y_media": 83.5,
+     "L_media": 83.1,
+     "L_p10": 38.4,
+     "pct_excluido_por_fuentes": 1.8
+    },
+    {
+     "celda": "F2",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 26.8,
+     "Y_media": 62.9,
+     "L_media": 62.9,
+     "L_p10": 35.7,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "F3",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 40.5,
+     "Y_media": 53.4,
+     "L_media": 53.4,
+     "L_p10": 38.6,
+     "pct_excluido_por_fuentes": 0.5
+    },
+    {
+     "celda": "F4",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 20.8,
+     "Y_media": 53.6,
+     "L_media": 53.6,
+     "L_p10": 43.1,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "F5",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 14.2,
+     "Y_media": 64.5,
+     "L_media": 64.6,
+     "L_p10": 43.2,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "F6",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 3.2,
+     "Y_media": 67.0,
+     "L_media": 67.1,
+     "L_p10": 50.6,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "F7",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 0.9,
+     "Y_media": 67.4,
+     "L_media": 67.4,
+     "L_p10": 54.8,
+     "pct_excluido_por_fuentes": 0.0
+    },
+    {
+     "celda": "F8",
+     "referencia": "D",
+     "prediccion": "I",
+     "resultado": "FN",
+     "pct_celda_en_mascara": 11.7,
+     "Y_media": 65.7,
+     "L_media": 65.7,
+     "L_p10": 39.0,
+     "pct_excluido_por_fuentes": 0.0
+    }
+   ]
+  }
+ }
+}
