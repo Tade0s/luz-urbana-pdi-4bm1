@@ -60,6 +60,16 @@ Con 52 fotografías de prueba que no se usaron para ajustar, comparando contra u
 
 **Advertencia:** la referencia la hizo un solo anotador (el asistente de IA que preparó esta versión) y el equipo debe revisarla antes de tomar las cifras como definitivas (ver `dataset/ANOTACION.md`).
 
+## Versiones
+
+| Versión | Fecha | Qué es | Dónde está |
+|---|---|---|---|
+| v1 | 5 dic. 2026 | Primera versión, hecha con Codex. Se auditó y se reemplazó, pero no se borró. | Su bitácora está en `bitacora/BITACORA_version_anterior.md`; el código se guardó aparte, en `_version_anterior_codex/` (no se sube al repositorio). |
+| **v2 (actual)** | 5 y 6 dic. 2026 | Programa final reconstruido por fases: 8 etapas y umbral fijo T = 45. F1 = 0.73 y kappa = 0.62 con las 52 fotos de prueba. Etiqueta `v2` en GitHub. | `app/` y `ejecutable/LuzUrbana.exe` |
+| v3_Calibrada | Pendiente | Ajustes comprometidos en la auditoría «Bajo la lupa»: normalización de exposición, reflejos en el suelo como evidencia de luz y umbral híbrido. Se medirá con el mismo protocolo que la v2. | Propuesta y promesa de entrega en `auditoria/` |
+
+Los archivos de evidencia usan la nomenclatura `Eq6_Img<número>_v<versión>`, por ejemplo `Eq6_Img026_v2`. La huella SHA-256 del código de la v2 está en `auditoria/evidencias/resultados_auditoria.json`: si el código cambia, la huella cambia.
+
 ## Reconstruir el ejecutable
 
 Desde `app/`, con rutas absolutas en `--add-data`:
