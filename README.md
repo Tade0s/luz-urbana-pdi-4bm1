@@ -15,7 +15,7 @@ El programa toma una fotografía nocturna de una calle, banqueta, sendero o esta
 | `experimentos/` | Cinco scripts reproducibles (E1–E5) y sus resultados (`resultados/`, `resultados/figuras/`). |
 | `pruebas/` | Pruebas unitarias del software (no son validación experimental). |
 | `herramientas/` | Scripts que se usaron una vez para descargar candidatas, armar el conjunto y generar hojas de anotación. |
-| `informe/` | Informe en Word y PDF. |
+| `informe/` | Informe en Word y PDF, e **Informe técnico final** (`Informe_Tecnico_Final_PDI.docx`, con la estructura de la profesora y la v3_Calibrada); sus figuras en `informe/figuras_informe_final/`, generadas con `herramientas/evidencias_informe_final.py` y `herramientas/diagrama_pipeline.py`. |
 | `presentacion/` | Presentación editable (PPTX, importable en Canva) y guion. |
 | `bitacora/` | **Diario de trabajo** (actividades, qué hizo cada integrante, reflexiones, cómo se sintió cada integrante según su rol en cada actividad y los prompts que se le fueron dando a Claude) y **Bitácora del proyecto** (flujo de trabajo, prompts, pruebas, fallos y correcciones, del video a GitHub), ambos en Word; registro en Markdown. |
 | `documentos/` | **Documentación técnica** (pipeline, módulos, parámetros, experimentos, resultados y el prompt final por fases, listo para copiar), el prompt por fases y «El porqué de todo» (justificación, guion de demostración y preguntas frecuentes). |

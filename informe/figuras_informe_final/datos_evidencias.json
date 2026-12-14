@@ -1,0 +1,716 @@
+{
+ "recorrido": {
+  "id": "n002",
+  "tam_original": [
+   683,
+   1024
+  ],
+  "tam_procesado": [
+   640,
+   960
+  ],
+  "indicadores": {
+   "pixeles_roi_validos": 333836,
+   "fraccion_oscura": 0.8694,
+   "porcentaje_oscuro": 86.9,
+   "umbral": 45,
+   "L_media": 23.6,
+   "L_p10": 4.0,
+   "uniformidad_aparente": 0.17,
+   "fuentes_luz": 12,
+   "fuentes_puntuales": 10,
+   "fraccion_saturada": 0.0006,
+   "fraccion_reflejos_suelo": 0.0,
+   "ganancia_exposicion": 1.0,
+   "version": "v3_Calibrada",
+   "categoria": 3,
+   "categoria_texto": "Iluminación aparente deficiente",
+   "zonas_oscuras": 1
+  },
+  "zonas": [
+   {
+    "area_px": 290242,
+    "porcentaje_roi": 86.94,
+    "L_media": 14.3,
+    "centro": [
+     475.2,
+     469.9
+    ],
+    "caja": [
+     0,
+     288,
+     960,
+     352
+    ],
+    "id": 1
+   }
+  ],
+  "fuentes": [
+   {
+    "area_px": 440,
+    "perimetro_px": 77.8,
+    "circularidad": 0.913,
+    "centro": [
+     510.0,
+     221.4
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 8,
+    "perimetro_px": 7.7,
+    "circularidad": 1.0,
+    "centro": [
+     648.0,
+     233.5
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 34,
+    "perimetro_px": 19.9,
+    "circularidad": 1.0,
+    "centro": [
+     584.1,
+     242.3
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 54,
+    "perimetro_px": 28.5,
+    "circularidad": 0.836,
+    "centro": [
+     571.8,
+     246.1
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 75,
+    "perimetro_px": 40.9,
+    "circularidad": 0.564,
+    "centro": [
+     408.2,
+     296.5
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 51,
+    "perimetro_px": 32.6,
+    "circularidad": 0.602,
+    "centro": [
+     409.3,
+     304.2
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 8,
+    "perimetro_px": 7.7,
+    "circularidad": 1.0,
+    "centro": [
+     566.0,
+     308.5
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 113,
+    "perimetro_px": 43.5,
+    "circularidad": 0.752,
+    "centro": [
+     264.6,
+     321.3
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 136,
+    "perimetro_px": 63.9,
+    "circularidad": 0.418,
+    "centro": [
+     277.4,
+     333.2
+    ],
+    "tipo": "extensa"
+   },
+   {
+    "area_px": 27,
+    "perimetro_px": 18.5,
+    "circularidad": 0.993,
+    "centro": [
+     315.8,
+     341.6
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 16,
+    "perimetro_px": 11.7,
+    "circularidad": 1.0,
+    "centro": [
+     322.5,
+     347.0
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 134,
+    "perimetro_px": 60.0,
+    "circularidad": 0.467,
+    "centro": [
+     506.9,
+     419.9
+    ],
+    "tipo": "extensa"
+   }
+  ]
+ },
+ "mediana": {
+  "dif_media": 1.29,
+  "dif_p99": 16.0,
+  "recorte": [
+   288,
+   396,
+   180,
+   120
+  ]
+ },
+ "fourier": {
+  "dif_max_fourier_vs_gauss": 0.0273
+ },
+ "morfologia": {
+  "componentes_antes": 1,
+  "zonas_despues": 1,
+  "px_antes": 289926,
+  "px_despues": 290242
+ },
+ "umbrales_n002": {
+  "otsu": 55,
+  "kapur": 68
+ },
+ "fuentes_n029": {
+  "total": 252,
+  "puntuales": 194,
+  "top": [
+   {
+    "area_px": 1088,
+    "perimetro_px": 336.0,
+    "circularidad": 0.121,
+    "centro": [
+     627.5,
+     354.5
+    ],
+    "tipo": "extensa"
+   },
+   {
+    "area_px": 850,
+    "perimetro_px": 193.4,
+    "circularidad": 0.285,
+    "centro": [
+     704.8,
+     139.4
+    ],
+    "tipo": "extensa"
+   },
+   {
+    "area_px": 764,
+    "perimetro_px": 229.1,
+    "circularidad": 0.183,
+    "centro": [
+     743.9,
+     278.7
+    ],
+    "tipo": "extensa"
+   },
+   {
+    "area_px": 690,
+    "perimetro_px": 117.1,
+    "circularidad": 0.632,
+    "centro": [
+     750.0,
+     233.7
+    ],
+    "tipo": "puntual"
+   },
+   {
+    "area_px": 685,
+    "perimetro_px": 183.7,
+    "circularidad": 0.255,
+    "centro": [
+     507.6,
+     386.7
+    ],
+    "tipo": "extensa"
+   },
+   {
+    "area_px": 584,
+    "perimetro_px": 198.8,
+    "circularidad": 0.186,
+    "centro": [
+     723.3,
+     172.5
+    ],
+    "tipo": "extensa"
+   }
+  ]
+ },
+ "cambio_fuentes": {
+  "sobre_Y": 399,
+  "sobre_Y_filtrada": 246,
+  "original_sin_ruido": 252
+ },
+ "n026": {
+  "metricas": {
+   "TP": 4,
+   "FP": 7,
+   "FN": 0,
+   "TN": 5,
+   "F1": 0.5333333333333333,
+   "kappa": 0.2631578947368421
+  },
+  "ind": {
+   "pixeles_roi_validos": 169924,
+   "fraccion_oscura": 0.6566,
+   "porcentaje_oscuro": 65.7,
+   "umbral": 45,
+   "L_media": 47.0,
+   "L_p10": 17.0,
+   "uniformidad_aparente": 0.361,
+   "fuentes_luz": 187,
+   "fuentes_puntuales": 151,
+   "fraccion_saturada": 0.0157,
+   "fraccion_reflejos_suelo": 0.0,
+   "ganancia_exposicion": 1.0,
+   "version": "v3_Calibrada",
+   "categoria": 3,
+   "categoria_texto": "Iluminación aparente deficiente",
+   "zonas_oscuras": 3
+  },
+  "ref_pct_D": 25.0,
+  "categoria_ref": 2,
+  "L_media_valida": 47.0,
+  "excluido_pct_roi": 16.9,
+  "ajuste": {
+   "nombre": "P2: reflejos como luz",
+   "metricas": {
+    "TP": 4,
+    "FP": 6,
+    "FN": 0,
+    "TN": 6
+   },
+   "porcentaje_oscuro": 55.7,
+   "fuentes_luz": 135,
+   "ganancia": 1.0
+  }
+ },
+ "n014": {
+  "metricas": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 11,
+   "TN": 3,
+   "F1": 0.0,
+   "kappa": 0.0
+  },
+  "ind": {
+   "pixeles_roi_validos": 182940,
+   "fraccion_oscura": 0.1605,
+   "porcentaje_oscuro": 16.0,
+   "umbral": 45,
+   "L_media": 68.7,
+   "L_p10": 40.0,
+   "uniformidad_aparente": 0.582,
+   "fuentes_luz": 112,
+   "fuentes_puntuales": 91,
+   "fraccion_saturada": 0.0064,
+   "fraccion_reflejos_suelo": 0.0,
+   "ganancia_exposicion": 1.0,
+   "version": "v3_Calibrada",
+   "categoria": 2,
+   "categoria_texto": "Iluminación aparente parcial",
+   "zonas_oscuras": 6
+  },
+  "ref_pct_D": 78.6,
+  "categoria_ref": 3,
+  "L_media_valida": 68.7,
+  "excluido_pct_roi": 9.3,
+  "ajuste": {
+   "nombre": "P1: normalización (R = 75)",
+   "metricas": {
+    "TP": 4,
+    "FP": 0,
+    "FN": 7,
+    "TN": 3
+   },
+   "porcentaje_oscuro": 39.8,
+   "fuentes_luz": 112,
+   "ganancia": 0.73
+  }
+ },
+ "morfologia_mejor": [
+  91,
+  "n043",
+  102,
+  11,
+  72588,
+  61599
+ ],
+ "morfologia_b_zonas": [
+  {
+   "area_px": 23841,
+   "porcentaje_roi": 8.64,
+   "L_media": 35.7,
+   "centro": [
+    879.9,
+    426.4
+   ],
+   "caja": [
+    704,
+    343,
+    256,
+    197
+   ],
+   "id": 1
+  },
+  {
+   "area_px": 9536,
+   "porcentaje_roi": 3.45,
+   "L_media": 19.0,
+   "centro": [
+    849.5,
+    271.5
+   ],
+   "caja": [
+    731,
+    243,
+    229,
+    74
+   ],
+   "id": 2
+  },
+  {
+   "area_px": 8154,
+   "porcentaje_roi": 2.95,
+   "L_media": 28.1,
+   "centro": [
+    347.7,
+    286.2
+   ],
+   "caja": [
+    270,
+    243,
+    169,
+    98
+   ],
+   "id": 3
+  },
+  {
+   "area_px": 5031,
+   "porcentaje_roi": 1.82,
+   "L_media": 40.6,
+   "centro": [
+    88.3,
+    355.4
+   ],
+   "caja": [
+    0,
+    336,
+    269,
+    70
+   ],
+   "id": 4
+  },
+  {
+   "area_px": 4621,
+   "porcentaje_roi": 1.67,
+   "L_media": 35.3,
+   "centro": [
+    38.1,
+    492.0
+   ],
+   "caja": [
+    0,
+    426,
+    127,
+    114
+   ],
+   "id": 5
+  },
+  {
+   "area_px": 3297,
+   "porcentaje_roi": 1.19,
+   "L_media": 36.5,
+   "centro": [
+    739.1,
+    449.3
+   ],
+   "caja": [
+    688,
+    415,
+    96,
+    68
+   ],
+   "id": 6
+  }
+ ],
+ "morfologia_b_ind": {
+  "pixeles_roi_validos": 276033,
+  "fraccion_oscura": 0.2232,
+  "porcentaje_oscuro": 22.3,
+  "umbral": 45,
+  "L_media": 58.5,
+  "L_p10": 32.0,
+  "uniformidad_aparente": 0.547,
+  "fuentes_luz": 27,
+  "fuentes_puntuales": 27,
+  "fraccion_saturada": 0.0013,
+  "fraccion_reflejos_suelo": 0.0,
+  "ganancia_exposicion": 1.0,
+  "version": "v3_Calibrada",
+  "categoria": 2,
+  "categoria_texto": "Iluminación aparente parcial",
+  "zonas_oscuras": 11
+ },
+ "dataset": {
+  "n": 79,
+  "licencias": {
+   "CC BY-SA 2.0": 15,
+   "CC BY-SA 4.0": 32,
+   "CC BY 2.0": 11,
+   "CC0": 7,
+   "Public domain": 1,
+   "CC BY 3.0": 4,
+   "CC BY 4.0": 1,
+   "CC BY-SA 3.0": 7,
+   "CC BY-SA 3.0 at": 1
+  },
+  "particion": {
+   "prueba": 52,
+   "desarrollo": 27
+  },
+  "categorias": [
+   [
+    [
+     "prueba",
+     "1"
+    ],
+    28
+   ],
+   [
+    [
+     "prueba",
+     "2"
+    ],
+    15
+   ],
+   [
+    [
+     "desarrollo",
+     "1"
+    ],
+    14
+   ],
+   [
+    [
+     "prueba",
+     "3"
+    ],
+    7
+   ],
+   [
+    [
+     "desarrollo",
+     "2"
+    ],
+    7
+   ],
+   [
+    [
+     "desarrollo",
+     "3"
+    ],
+    5
+   ],
+   [
+    [
+     "prueba",
+     "4"
+    ],
+    2
+   ],
+   [
+    [
+     "desarrollo",
+     "4"
+    ],
+    1
+   ]
+  ],
+  "anchos": [
+   640,
+   1280
+  ],
+  "altos": [
+   446,
+   1920
+  ],
+  "autores": 52,
+  "etiquetas": [
+   [
+    "avenida",
+    15
+   ],
+   [
+    "sodio",
+    13
+   ],
+   [
+    "vehiculos",
+    13
+   ],
+   [
+    "calle",
+    13
+   ],
+   [
+    "faros",
+    11
+   ],
+   [
+    "residencial",
+    11
+   ],
+   [
+    "led",
+    9
+   ],
+   [
+    "banqueta",
+    9
+   ],
+   [
+    "mojado",
+    9
+   ],
+   [
+    "vegetacion",
+    8
+   ],
+   [
+    "crepusculo",
+    8
+   ],
+   [
+    "callejon",
+    7
+   ],
+   [
+    "sendero",
+    7
+   ],
+   [
+    "estacionamiento",
+    7
+   ],
+   [
+    "calle_comercial",
+    6
+   ],
+   [
+    "luminaria_unica",
+    5
+   ],
+   [
+    "peatones",
+    5
+   ],
+   [
+    "vista_elevada",
+    5
+   ],
+   [
+    "destello",
+    5
+   ],
+   [
+    "reflejos",
+    5
+   ],
+   [
+    "ruido",
+    4
+   ],
+   [
+    "sombras",
+    4
+   ],
+   [
+    "niebla",
+    4
+   ],
+   [
+    "nieve",
+    4
+   ],
+   [
+    "exposicion_larga",
+    3
+   ],
+   [
+    "parque",
+    3
+   ],
+   [
+    "muy_oscuro",
+    3
+   ],
+   [
+    "plaza",
+    3
+   ],
+   [
+    "hdr",
+    2
+   ],
+   [
+    "paseo",
+    2
+   ]
+  ],
+  "celdas": {
+   "D": 359,
+   "I": 809,
+   "X": 2624
+  }
+ },
+ "creditos": {
+  "n002": [
+   "DS Pugh",
+   "CC BY-SA 2.0",
+   "File:Liddell Street after dark - geograph.org.uk - 8221645.jpg"
+  ],
+  "n029": [
+   "Eden, Janine and Jim from New York City",
+   "CC BY 2.0",
+   "File:Broadway Reflections (50592572326).jpg"
+  ],
+  "n026": [
+   "PattayaPatrol",
+   "CC BY-SA 4.0",
+   "File:DFC 6243 Night vendors and motorcyclists navigate wet streets in Nong Pla Lai Pattaya City Chon Buri Province.jpg"
+  ],
+  "n014": [
+   "Chris Downer",
+   "CC BY-SA 2.0",
+   "File:Blackpool, the Illuminations by night (but unlit) - geograph.org.uk - 2792420.jpg"
+  ],
+  "n043": [
+   "Zijun93",
+   "CC0",
+   "File:Vista calle de noche pavimento.jpg"
+  ]
+ }
+}
