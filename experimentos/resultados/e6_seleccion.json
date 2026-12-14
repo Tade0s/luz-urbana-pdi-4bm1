@@ -1,0 +1,45 @@
+{
+  "combinaciones": 56,
+  "F1_v2_desarrollo": 0.8449612403100775,
+  "F1_max_desarrollo": 0.8449612403100775,
+  "elegida": {
+    "F1": 0.8449612403100775,
+    "kappa": 0.7794211724967374,
+    "FP": 9,
+    "FN": 31,
+    "TP": 109,
+    "TN": 282
+  },
+  "config": {
+    "reflejos_suelo": "excluir",
+    "normalizar_exposicion": false,
+    "umbral_hibrido": false,
+    "regla_mojado": false
+  },
+  "adoptar": false,
+  "cortes_categoria": [
+    0.15,
+    0.3,
+    0.95
+  ],
+  "ajustes_por_separado": {
+    "P2 reflejos como evidencia": {
+      "F1": 0.8437500000000001,
+      "kappa": 0.7785655569256063,
+      "FP": 8,
+      "FN": 32
+    },
+    "P1 normalización de exposición": {
+      "F1": 0.7176470588235295,
+      "kappa": 0.5430086149768059,
+      "FP": 78,
+      "FN": 18
+    },
+    "Umbral híbrido": {
+      "F1": 0.830188679245283,
+      "kappa": 0.755160007574323,
+      "FP": 15,
+      "FN": 30
+    }
+  }
+}

@@ -47,6 +47,30 @@ PARAMETROS = {
     "horizonte": 0.45,           # ROI por omisión: filas por debajo de esta fracción de altura
     # cortes de la fracción oscura para la categoría aparente (ajustados en desarrollo)
     "cortes_categoria": (0.15, 0.30, 0.95),
+    # --- ajustes de la v3_Calibrada (auditoría «Bajo la lupa»); con estos valores se comporta como la v2
+    "version": "v3_Calibrada",
+    "reflejos_suelo": "excluir",       # excluir (v2) | evidencia: las fuentes dentro del suelo son reflejos y cuentan como luz
+    "normalizar_exposicion": False,    # P1: L_n = L * clip(R / L_ref, g_min, g_max), L_ref = percentil de L
+    "nivel_referencia": 95.0,          # R
+    "percentil_referencia": 90,
+    "ganancia_min": 0.6,
+    "ganancia_max": 1.0,
+    "umbral_hibrido": False,           # oscuro si L <= T, o si T < L <= T_alto y L <= alfa * E (E = dilatación de L)
+    "umbral_alto": 70,
+    "alfa_relativo": 0.6,
+    "envolvente": 61,                  # diámetro (px) del elemento estructurante de la envolvente E
+    "regla_mojado": False,             # la vecindad de un reflejo no se marca oscura por la banda relativa
+    "vecindad_reflejo": 31,
+}
+
+# Versiones del método. analizar(img, **VERSIONES["v2"]) reproduce la v2 exactamente.
+VERSIONES = {
+    "v2": {"version": "v2", "reflejos_suelo": "excluir", "normalizar_exposicion": False,
+           "umbral_hibrido": False, "regla_mojado": False, "cortes_categoria": (0.15, 0.30, 0.95)},
+    # Calibración E6 (solo desarrollo, 56 combinaciones): ningún ajuste mejoró el F1 de la v2 (0.845)
+    # en 0.01 o más, así que la v3_Calibrada conserva los parámetros de la v2 con los ajustes desactivados.
+    "v3_Calibrada": {"version": "v3_Calibrada", "reflejos_suelo": "excluir", "normalizar_exposicion": False,
+                     "umbral_hibrido": False, "regla_mojado": False, "cortes_categoria": (0.15, 0.30, 0.95)},
 }
 
 CATEGORIAS = {
@@ -241,6 +265,53 @@ def categoria(fraccion: float, cortes) -> int:
     return 1 + int(np.searchsorted(np.asarray(cortes), fraccion, side="right"))
 
 
+# ------------------------------------------------------------ ajustes de la v3_Calibrada
+def separar_reflejos(fuentes: np.ndarray, lista: list, roi: np.ndarray, p: dict):
+    """P2. Una fuente cuyo centro cae dentro de la zona de suelo es un reflejo (charco, asfalto
+    mojado), no una lámpara: se conserva como evidencia de luz en vez de excluirse.
+    Devuelve (fuentes_fuera, reflejos, lista_fuera)."""
+    n, et = cv2.connectedComponents(fuentes.astype(np.uint8), connectivity=8)
+    reflejos = np.zeros_like(fuentes, bool)
+    for i in range(1, n):
+        comp = et == i
+        ys, xs = np.nonzero(comp)
+        if roi[int(round(ys.mean())), int(round(xs.mean()))]:
+            reflejos |= comp
+    lista_fuera = [f for f in lista if not roi[int(round(f["centro"][1])), int(round(f["centro"][0]))]]
+    return fuentes & ~reflejos, reflejos, lista_fuera
+
+
+def normalizar_exposicion(L: np.ndarray, valida: np.ndarray, p: dict):
+    """P1. Transformación lineal de intensidad con un percentil del histograma de L:
+    L_n = g · L,  g = clip(R / L_ref, g_min, g_max),  L_ref = percentil p de L en la zona válida.
+    El límite de g evita aclarar una escena que está oscura de verdad."""
+    v = L[valida & ~np.isnan(L)]
+    if v.size == 0:
+        return L, 1.0
+    l_ref = float(np.percentile(v, p["percentil_referencia"]))
+    g = float(np.clip(p["nivel_referencia"] / max(l_ref, 1.0), p["ganancia_min"], p["ganancia_max"]))
+    return (L * g).astype(np.float32), g
+
+
+def segmentar(L: np.ndarray, valida: np.ndarray, reflejos: np.ndarray, t: int, p: dict) -> np.ndarray:
+    """Máscara antes de la morfología. v2: L <= T. v3 (umbral híbrido): además, en la banda
+    T < L <= T_alto, un píxel es oscuro si L <= alfa · E, con E la envolvente local de iluminación
+    (dilatación en escala de grises de L: máximo en un disco). Con la regla de suelo mojado, la
+    vecindad de un reflejo no se marca por la banda relativa."""
+    ok = valida & ~np.isnan(L)
+    L0 = np.nan_to_num(L, nan=0.0)
+    m = ok & (L0 <= t)
+    if p["umbral_hibrido"]:
+        E = cv2.dilate(L0, elipse(p["envolvente"]))
+        banda = ok & (L0 > t) & (L0 <= p["umbral_alto"])
+        rel = banda & (L0 <= p["alfa_relativo"] * E)
+        if p["regla_mojado"] and reflejos.any():
+            cerca = cv2.dilate(reflejos.astype(np.uint8), elipse(p["vecindad_reflejo"])).astype(bool)
+            rel &= ~cerca
+        m |= rel
+    return m
+
+
 # --------------------------------------------------------------------------- función principal
 def analizar(img_bgr: np.ndarray, roi: np.ndarray | None = None, poligono=None, **cambios) -> Resultado:
     """Ejecuta el pipeline completo. `roi` (bool, del tamaño de img) o `poligono` (normalizado)
@@ -260,6 +331,10 @@ def analizar(img_bgr: np.ndarray, roi: np.ndarray | None = None, poligono=None, 
     y_pre = preprocesar(y, p["preproceso"])
     y_f = filtrar(y_pre, p["filtro"], p["mediana"])
     fuentes, exclusion, lista_fuentes, tophat = detectar_fuentes(filtrar(y, p["filtro"], p["mediana"]), p)
+    reflejos = np.zeros_like(fuentes)
+    if p["reflejos_suelo"] == "evidencia":
+        fuera, reflejos, lista_fuentes = separar_reflejos(fuentes, lista_fuentes, roi, p)
+        exclusion = cv2.dilate(fuera.astype(np.uint8), elipse(2 * p["dilatacion_fuentes"] + 1)).astype(bool)
     if not p["excluir_fuentes"]:
         exclusion = np.zeros_like(exclusion)
     valida = roi & ~exclusion
@@ -267,9 +342,12 @@ def analizar(img_bgr: np.ndarray, roi: np.ndarray | None = None, poligono=None, 
         L = iluminacion_aparente(y_f, valida, p["sigma_iluminacion"])
     else:
         L = np.where(valida, y_f.astype(np.float32), np.nan).astype(np.float32)
+    ganancia = 1.0
+    if p["normalizar_exposicion"]:
+        L, ganancia = normalizar_exposicion(L, valida, p)
     vals = np.round(L[valida & ~np.isnan(L)]).astype(np.int32)
     t = calcular_umbral(vals, p)
-    m_umbral = valida & ~np.isnan(L) & (np.nan_to_num(L, nan=255.0) <= t)
+    m_umbral = segmentar(L, valida, reflejos, t, p)
     m_final = limpiar_mascara(m_umbral, valida, p)
 
     roi_px = int(valida.sum())
@@ -286,6 +364,9 @@ def analizar(img_bgr: np.ndarray, roi: np.ndarray | None = None, poligono=None, 
         "fuentes_luz": len(lista_fuentes),
         "fuentes_puntuales": sum(f["tipo"] == "puntual" for f in lista_fuentes),
         "fraccion_saturada": round(float((y >= 250).mean()), 4),
+        "fraccion_reflejos_suelo": round(float(reflejos[roi].mean()) if roi.any() else 0.0, 4),
+        "ganancia_exposicion": round(ganancia, 3),
+        "version": p["version"],
     }
     ind["categoria"] = categoria(frac, p["cortes_categoria"])
     ind["categoria_texto"] = CATEGORIAS[ind["categoria"]]
@@ -294,7 +375,7 @@ def analizar(img_bgr: np.ndarray, roi: np.ndarray | None = None, poligono=None, 
 
     res = Resultado(img, roi, y, y_f, fuentes, exclusion, L, int(t), m_umbral, m_final,
                     zonas, lista_fuentes, ind, parametros=p)
-    res.etapas = {"tophat": tophat, "valida": valida}
+    res.etapas = {"tophat": tophat, "valida": valida, "reflejos": reflejos}
     return res
 
 

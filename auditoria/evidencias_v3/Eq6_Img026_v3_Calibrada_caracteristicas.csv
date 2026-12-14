@@ -1,0 +1,11 @@
+caracteristica,valor_obtenido_v2,valor_segun_referencia
+porcentaje_oscuro,65.7,25.0
+categoria,3 (Iluminación aparente deficiente),2 (Iluminación aparente parcial)
+L_media,47.0,
+L_p10,17.0,
+uniformidad_aparente,0.361,
+zonas_oscuras,3,
+fuentes_luz,187,
+fuentes_puntuales,151,
+fraccion_saturada,0.0157,
+umbral,45,

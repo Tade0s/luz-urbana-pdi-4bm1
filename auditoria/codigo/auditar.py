@@ -1,10 +1,10 @@
-"""Auditoría de falsos positivos / negativos sobre la versión actual (v2) de Luz Urbana.
+"""Auditoría de falsos positivos / negativos de Luz Urbana, por versión del método (v2 o v3_Calibrada).
 
 Solo LEE el programa: importa app/iluminacion/pipeline.py del repositorio y lo ejecuta con sus
 parámetros congelados, igual que el experimento E3 (zona de análisis = celdas anotadas D/I).
 No modifica código, parámetros ni archivos del repositorio.
 
-Uso:  python auditar.py <ruta_del_repositorio> <carpeta_de_salida>
+Uso:  python auditar.py <ruta_del_repositorio> <carpeta_de_salida> [v2 | v3_Calibrada]   (por omisión v2)
 """
 import csv
 import hashlib
@@ -28,7 +28,7 @@ from iluminacion import pipeline  # noqa: E402
 import comun  # noqa: E402
 
 CASOS = {"n026": "026", "n014": "014"}
-EQ, VER = "Eq6", "v2"
+EQ, VER = "Eq6", (sys.argv[3] if len(sys.argv) > 3 else "v2")
 COLS, FILAS = comun.COLS, comun.FILAS
 ROJO = (0, 0, 255)
 
@@ -50,7 +50,7 @@ def main():
     anot = comun.cargar_anotaciones()
     huellas = {p: hashlib.sha256((REPO / p).read_bytes()).hexdigest()
                for p in ("app/iluminacion/pipeline.py", "app/iluminacion/umbrales.py", "app/interfaz.py")}
-    resumen = {"version_pipeline": VER, "parametros": {k: v for k, v in pipeline.PARAMETROS.items()},
+    resumen = {"version_pipeline": VER, "parametros": {**pipeline.PARAMETROS, **pipeline.VERSIONES[VER]},
                "sha256_codigo": huellas, "casos": {}}
 
     for nid, num in CASOS.items():
@@ -58,7 +58,7 @@ def main():
         img = comun.leer_imagen(REPO / "dataset" / "imagenes" / f"{nid}.jpg")
         a = anot[nid]
         roi = comun.mascara_celdas(a["celdas"], img.shape)
-        res = pipeline.analizar(img, roi=roi)                     # misma llamada que E3
+        res = pipeline.analizar(img, roi=roi, **pipeline.VERSIONES[VER])   # misma llamada que E3 / E7
         h, w = res.mascara_oscura.shape
         valida = res.etapas["valida"]
         celdas_roi = comun.mascara_celdas(a["celdas"], res.imagen.shape)
@@ -71,6 +71,7 @@ def main():
         inter = cv2.cvtColor(res.y_filtrada, cv2.COLOR_GRAY2BGR)
         inter[~res.roi] = (inter[~res.roi] * 0.35).astype(np.uint8)
         inter[res.exclusion & res.roi] = (0, 200, 255)          # fuentes/reflejos excluidos en amarillo
+        inter[res.etapas["reflejos"]] = (255, 200, 0)           # v3: reflejos conservados como luz, en azul claro
         guardar(SALIDA / f"{base}_2_Intermedia_Yfiltrada.png", inter)
         # ---- 3. máscara binaria final (blanco = zona oscura)
         mask = (res.mascara_oscura * 255).astype(np.uint8)

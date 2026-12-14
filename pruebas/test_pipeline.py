@@ -67,5 +67,57 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(res.mascara_oscura[~res.roi].sum() == 0)
 
 
+class TestAjustesV3(unittest.TestCase):
+    """Una prueba por cada ajuste de la v3_Calibrada (auditoría «Bajo la lupa»)."""
+    BASE = {"normalizar_exposicion": False, "umbral_hibrido": False, "regla_mojado": False}
+
+    def test_reflejo_en_suelo_cuenta_como_luz(self):
+        img = np.full((300, 400, 3), 30, np.uint8)
+        cv2.circle(img, (200, 220), 10, (255, 255, 255), -1)         # charco brillante dentro del suelo
+        roi = np.zeros((300, 400), bool); roi[150:] = True
+        excl = pipeline.analizar(img, roi=roi, lado_max=400, **{**self.BASE, "reflejos_suelo": "excluir"})
+        evid = pipeline.analizar(img, roi=roi, lado_max=400, **{**self.BASE, "reflejos_suelo": "evidencia"})
+        self.assertFalse(excl.etapas["valida"][220, 200])
+        self.assertTrue(evid.etapas["valida"][220, 200])
+        self.assertGreater(evid.indicadores["fraccion_reflejos_suelo"], 0)
+        self.assertEqual(evid.indicadores["fuentes_luz"], 0)          # el reflejo no se cuenta como lámpara
+
+    def test_normalizacion_de_exposicion_acotada(self):
+        p = {**pipeline.PARAMETROS, "nivel_referencia": 95.0, "percentil_referencia": 90,
+             "ganancia_min": 0.6, "ganancia_max": 1.0}
+        valida = np.ones((50, 50), bool)
+        _, g_claro = pipeline.normalizar_exposicion(np.full((50, 50), 200, np.float32), valida, p)
+        _, g_oscuro = pipeline.normalizar_exposicion(np.full((50, 50), 20, np.float32), valida, p)
+        self.assertAlmostEqual(g_claro, 0.6)      # foto sobreexpuesta: se oscurece, con límite
+        self.assertAlmostEqual(g_oscuro, 1.0)     # escena oscura de verdad: no se aclara
+
+    def test_umbral_hibrido_marca_oscuridad_relativa(self):
+        L = np.full((200, 200), 140, np.float32); L[:, :100] = 60      # 60 > 45, pero es 0.43 del entorno
+        valida = np.ones_like(L, bool); sin = np.zeros_like(valida)
+        p = {**pipeline.PARAMETROS, "umbral_hibrido": True, "umbral_alto": 70, "alfa_relativo": 0.6,
+             "envolvente": 81, "regla_mojado": False}
+        fijo = pipeline.segmentar(L, valida, sin, 45, {**p, "umbral_hibrido": False})
+        hib = pipeline.segmentar(L, valida, sin, 45, p)
+        self.assertFalse(fijo[:, :100].any())
+        self.assertTrue(hib[:, 60:100].all())
+        self.assertFalse(hib[:, 100:].any())
+
+    def test_regla_de_suelo_mojado(self):
+        L = np.full((200, 200), 140, np.float32); L[:, :100] = 60
+        valida = np.ones_like(L, bool)
+        reflejos = np.zeros_like(valida); reflejos[100, 80] = True
+        p = {**pipeline.PARAMETROS, "umbral_hibrido": True, "umbral_alto": 70, "alfa_relativo": 0.6,
+             "envolvente": 81, "regla_mojado": True, "vecindad_reflejo": 31}
+        m = pipeline.segmentar(L, valida, reflejos, 45, p)
+        self.assertFalse(m[100, 80])             # junto al reflejo no se marca oscuro
+        self.assertTrue(m[10, 90])               # lejos del reflejo sí
+
+    def test_v2_se_reproduce(self):
+        img = np.full((300, 400, 3), 140, np.uint8); img[:, :200] = 20
+        a = pipeline.analizar(img, roi=np.ones((300, 400), bool), **pipeline.VERSIONES["v2"])
+        self.assertAlmostEqual(a.indicadores["fraccion_oscura"], 0.5, delta=0.03)
+        self.assertEqual(a.indicadores["version"], "v2")
+
+
 if __name__ == "__main__":
     unittest.main()

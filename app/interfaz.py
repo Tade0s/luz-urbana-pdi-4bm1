@@ -165,7 +165,7 @@ class App(ctk.CTk):
     def __init__(self):
         super().__init__()
         ctk.set_appearance_mode("dark")
-        self.title("Luz Urbana · regiones aparentemente oscuras")
+        self.title(f"Luz Urbana {pipeline.PARAMETROS['version']} · regiones aparentemente oscuras")
         # Ajusta la ventana al área visible (pantallas de 1080 px con barra de tareas).
         ancho = min(1440, self.winfo_screenwidth() - 40)
         alto = min(880, self.winfo_screenheight() - 110)
@@ -427,7 +427,7 @@ class App(ctk.CTk):
             lineas.append("No hay zonas por debajo del umbral.")
         self.t_zonas.configure(text="\n".join(lineas))
         modif = "  ·  parámetros de laboratorio activos" if self.params_lab else ""
-        self.leyenda.configure(text=f"Umbral T = {r.umbral}  ·  σ = {r.parametros['sigma_iluminacion']:g} px{modif}")
+        self.leyenda.configure(text=f"{r.parametros['version']}  ·  Umbral T = {r.umbral}  ·  σ = {r.parametros['sigma_iluminacion']:g} px{modif}")
         self.b_exportar.configure(state="normal")
         self._refrescar_visor()
         self._actualizar_etapas()
