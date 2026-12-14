@@ -70,6 +70,17 @@ Con 52 fotografías de prueba que no se usaron para ajustar, comparando contra u
 
 Los archivos de evidencia usan la nomenclatura `Eq6_Img<número>_v<versión>`, por ejemplo `Eq6_Img026_v2`. La huella SHA-256 del código de la v2 está en `auditoria/evidencias/resultados_auditoria.json`: si el código cambia, la huella cambia.
 
+## Documentos en Google Docs
+
+Los mismos documentos de `bitacora/` y `auditoria/ficha/`, en línea y editables con el enlace.
+
+| Documento | Enlace |
+|---|---|
+| Diario de trabajo | https://docs.google.com/document/d/1cxOp1CuadSxdR0TevuwqU4ptbhL7M17CRURk1z87Iyw/edit |
+| Bitácora del proyecto | https://docs.google.com/document/d/1QA2Ct38ThMutclAHM4iDCXe3DiYwxBwnudZlZV64i34/edit |
+| Documentación técnica | https://docs.google.com/document/d/1zkgs-jkaWQjRGfANRHkLUH28vjPqXg4BPpNHiuQDqRc/edit |
+| Ficha de auditoría | https://docs.google.com/document/d/10yPgCjksFQOvj3JYFe8gpJ2fw5tfDdO5xT3pMU1MR38/edit |
+
 ## Reconstruir el ejecutable
 
 Desde `app/`, con rutas absolutas en `--add-data`:
